@@ -42,7 +42,7 @@ Location of `hostpython3`:
 `.so` files:
 
 ```
-~/.python-for-android/dists/unnamed_dist_2/libs/arm64-v8a
+~/.python-for-android/dists/serious_python/libs/arm64-v8a
 ```
 
 Header files:
@@ -54,7 +54,7 @@ Header files:
 Python packages:
 
 ```
-~/.python-for-android/dists/unnamed_dist_2/_python_bundle__arm64-v8a/_python_bundle
+~/.python-for-android/dists/serious_python/_python_bundle__arm64-v8a/_python_bundle
 ```
 
 Installing `pip` on `hostpython3`:
