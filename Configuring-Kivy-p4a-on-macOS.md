@@ -33,3 +33,20 @@ p4a create --requirements python3 --arch arm64-v8a --sdk-dir $HOME/Library/Andro
 
 Choose No to "Do you want automatically install prerequisite JDK? [y/N]".
 
+Location of `hostpython3`:
+
+```
+~/.python-for-android/build/other_builds/hostpython3/desktop/hostpython3/native-build/python3
+```
+
+`.so` files:
+
+```
+~/.python-for-android/dists/unnamed_dist_2/libs/arm64-v8a
+```
+
+Python packages:
+
+```
+~/.python-for-android/dists/unnamed_dist_2/_python_bundle__arm64-v8a/_python_bundle
+```
