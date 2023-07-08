@@ -45,6 +45,12 @@ Location of `hostpython3`:
 ~/.python-for-android/dists/unnamed_dist_2/libs/arm64-v8a
 ```
 
+Header files:
+
+```
+~/.python-for-android/build/other_builds/python3/arm64-v8a__ndk_target_21/python3/Include
+```
+
 Python packages:
 
 ```
