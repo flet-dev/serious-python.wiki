@@ -28,7 +28,7 @@ pip install --upgrade Cython
 Run p4a:
 
 ```
-p4a create --requirements python3 --arch arm64-v8a --sdk-dir $HOME/Library/Android/sdk --ndk-dir $HOME/Library/Android/sdk/ndk/25.2.9519653
+p4a create --requirements python3,numpy --arch arm64-v8a --arch armeabi-v7a --sdk-dir $HOME/Library/Android/sdk --ndk-dir $HOME/Library/Android/sdk/ndk/25.2.9519653 --dist-name serious_python
 ```
 
 Choose No to "Do you want automatically install prerequisite JDK? [y/N]".
