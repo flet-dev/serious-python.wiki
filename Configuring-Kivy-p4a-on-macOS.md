@@ -28,7 +28,7 @@ pip install --upgrade Cython
 Run p4a:
 
 ```
-p4a create --requirements python3,numpy --arch arm64-v8a --arch armeabi-v7a --sdk-dir $HOME/Library/Android/sdk --ndk-dir $HOME/Library/Android/sdk/ndk/25.2.9519653 --dist-name serious_python
+p4a create --requirements python3,numpy --arch arm64-v8a --arch armeabi-v7a --arch x86_64 --sdk-dir $HOME/Library/Android/sdk --ndk-dir $HOME/Library/Android/sdk/ndk/25.2.9519653 --dist-name serious_python
 ```
 
 Choose No to "Do you want automatically install prerequisite JDK? [y/N]".
@@ -42,7 +42,7 @@ Location of `hostpython3`:
 `.so` files:
 
 ```
-~/.python-for-android/dists/serious_python/libs/arm64-v8a
+~/.python-for-android/dists/serious_python/libs
 ```
 
 Header files:
