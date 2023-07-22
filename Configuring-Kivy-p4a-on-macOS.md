@@ -62,3 +62,17 @@ Installing `pip` on `hostpython3`:
 ```
 ~/.python-for-android/build/other_builds/hostpython3/desktop/hostpython3/native-build/python3 -m ensurepip
 ```
+
+## Building toy `.aab` bundle
+
+```
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home
+
+p4a aab --private $HOME/projects/samples/kivy_android/service_app --package org.example.myapp --name "My App" --version 0.1 --bootstrap sdl2 --requirements python3,kivy --arch arm64-v8a --arch armeabi-v7a --release --sdk-dir $HOME/Library/Android/sdk --ndk-dir $HOME/Library/Android/sdk/ndk/25.2.9519653
+
+export JAVA_HOME=""
+
+cd ~/.python-for-android/dists/unnamed_dist_1
+
+./gradlew clean bundleRelease
+```
