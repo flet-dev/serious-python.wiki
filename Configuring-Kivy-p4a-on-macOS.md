@@ -1,4 +1,6 @@
-Install NDK from https://developer.android.com/ndk/downloads/ or with Android SDK Manager.
+Install Android Studio.
+
+Android SDK will be located at `$HOME/Library/Android/sdk`.
 
 Install Temurin8:
 
@@ -6,6 +8,28 @@ Install Temurin8:
 brew install --cask temurin8
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home
 ```
+
+Set the following environment variables:
+
+```
+export ANDROID_SDK_ROOT="$HOME/Library/Android/sdk"
+export NDK_VERSION=25.2.9519653
+export SDK_VERSION=android-33
+```
+
+Add path to `sdkmanager` to `PATH`:
+
+```
+export PATH=$ANDROID_SDK_ROOT/tools/bin:$PATH
+```
+
+Install Android SDK and NDK from https://developer.android.com/ndk/downloads/ or with Android SDK Manager:
+
+```
+echo "y" | sdkmanager --install "ndk;$NDK_VERSION" --channel=3
+echo "y" | sdkmanager --install "platforms;$SDK_VERSION"
+```
+
 Create new Python virtual environment:
 
 ```
@@ -22,16 +46,27 @@ pip install python-for-android
 Install Cython:
 
 ```
-pip install --upgrade Cython
+pip install --upgrade cython
 ```
 
-Run p4a:
+Run p4a with `--requirements` including your custom Python libraries, like `numpy` in the following example:
 
 ```
-p4a create --requirements python3,numpy --arch arm64-v8a --arch armeabi-v7a --arch x86_64 --sdk-dir $HOME/Library/Android/sdk --ndk-dir $HOME/Library/Android/sdk/ndk/25.2.9519653 --dist-name serious_python
+p4a create --requirements numpy --arch arm64-v8a --arch armeabi-v7a --arch x86_64 --sdk-dir $ANDROID_SDK_ROOT --ndk-dir $ANDROID_SDK_ROOT/ndk/$NDK_VERSION --dist-name serious_python
 ```
 
 Choose No to "Do you want automatically install prerequisite JDK? [y/N]".
+
+When `p4a` command completes a Python distributive with your custom libraries will be located at:
+
+```
+$HOME/.python-for-android/dists/serious_python
+```
+
+
+
+
+
 
 Location of `hostpython3`:
 
